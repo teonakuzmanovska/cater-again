@@ -1,4 +1,3 @@
-# supplier-catalog/app/settings.py
 import os
 
 DB_HOST = os.environ["DB_HOST"]
