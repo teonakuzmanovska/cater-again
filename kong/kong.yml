@@ -8,3 +8,11 @@ services:
         paths:
           - /suppliers
         strip_path: false
+
+  - name: delivery-evaluations
+    url: http://delivery-evaluations:8000
+    routes:
+      - name: evaluations
+        paths:
+          - /evaluations
+        strip_path: false

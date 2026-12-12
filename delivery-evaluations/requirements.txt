@@ -1,0 +1,7 @@
+fastapi>=0.122.0
+uvicorn
+SQLAlchemy
+psycopg2-binary
+pydantic>=2,<3
+PyJWT[crypto]
+httpx

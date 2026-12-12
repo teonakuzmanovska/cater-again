@@ -29,6 +29,22 @@ services:
       postgres:
         condition: service_healthy
 
+  delivery-evaluations:
+    build: ./delivery-evaluations
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      KEYCLOAK_ISSUER: http://127.0.0.1:8081/realms/cater-again
+      KEYCLOAK_JWKS_URL: http://keycloak:8080/realms/cater-again/protocol/openid-connect/certs
+      KEYCLOAK_CLIENT_ID: cater-again-client
+      CATALOG_URL: http://supplier-catalog:8000
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   kong:
     image: kong:3.9
     environment:
